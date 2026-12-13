@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>Pointa Logistics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: faithful one-page rebuild of the Pointa design, 1280px column, alternating white and charcoal bands. Single light theme by design. */
+@font-face{font-family:"Instrument";font-weight:400;font-display:swap;src:url("assets/instrument-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument";font-weight:500;font-display:swap;src:url("assets/instrument-sans-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument";font-weight:600;font-display:swap;src:url("assets/instrument-sans-latin-600-normal.woff2") format("woff2")}
+:root{
+  --orange:#ff4103; --ink:#151515; --charcoal:#252525; --black:#000; --white:#fff;
+  --muted:#6b6b6b; --faint:#a3a3a3; --panel:#f0f0ee; --blush:#ffddd3; --line:#e8e8e8; --yellow:#ffcb2f;
+  --font:"Instrument","Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{font-family:var(--font);font-size:16px;line-height:1.5;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--white);z-index:30}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:100%;max-width:1440px;margin-inline:auto;padding-left:max(clamp(16px,5.5vw,80px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5.5vw,80px),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:500;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(32px,4.3vw,56px);line-height:1.12}
+.eyebrow{color:var(--orange);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;margin-bottom:14px}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:56px}
+.head h2{max-width:15em}
+.head p:last-child{color:var(--muted);max-width:38em;margin-top:18px;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:99px;font-weight:500;border:1px solid transparent;white-space:nowrap}
+.btn-dark{background:var(--ink);color:var(--white)}
+.btn-dark:hover{background:var(--orange)}
+.btn-light{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn-light:hover{border-color:var(--ink)}
+.dots{background-color:var(--white);background-image:radial-gradient(circle,#e2e2e2 1px,transparent 1.4px);background-size:22px 22px}
+
+/* header */
+.announce{background:var(--black);color:var(--white);font-size:13px;display:flex;justify-content:center;align-items:center;gap:10px;min-height:30px;padding:4px 16px;flex-wrap:wrap;text-align:center}
+.announce b{background:var(--yellow);color:var(--ink);font-size:10px;font-weight:600;padding:1px 9px;border-radius:99px}
+.announce a:hover{color:var(--yellow)}
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-size:27px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.logo img{width:27px}
+.nav{display:flex;gap:clamp(18px,3.4vw,50px);font-size:14px;font-weight:500}
+.nav a:hover{color:var(--orange)}
+.bar .btn{min-height:36px;padding:0 22px;font-size:13px}
+.menu{display:none;width:44px;height:44px;font-size:22px}
+
+/* hero: scroll-driven truck */
+.hero{position:relative;background:var(--white)}
+.drive{position:relative}
+.pin{position:relative;overflow:hidden;background:var(--white)}
+.drive.live .pin{position:sticky;top:calc(73px + env(safe-area-inset-top,0px))}
+.pin::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#e4e4e4 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask:linear-gradient(#000 25%,transparent 60%);mask:linear-gradient(#000 25%,transparent 60%)}
+.slant{position:absolute;inset:0;width:100%;height:100%;fill:#000;opacity:.022;pointer-events:none}
+.hero-copy{position:relative;z-index:3;padding-top:56px}
+.hero-top{display:grid;grid-template-columns:1.55fr 1fr;gap:40px;align-items:end}
+.tag{display:flex;align-items:center;gap:9px;font-size:14px;color:#444;margin-bottom:30px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+h1{font-size:clamp(40px,5.2vw,68px);line-height:1.1}
+h1 span{color:var(--orange)}
+.lead{font-size:18px;line-height:1.75;color:var(--muted);max-width:25em}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+#truck{position:absolute;left:0;top:0;transform-origin:0 0;mix-blend-mode:multiply;will-change:transform}
+.outro{position:absolute;z-index:3;left:50%;top:50%;width:min(620px,calc(100% - 32px));transform:translate(-50%,-50%);text-align:center;opacity:0;visibility:hidden}
+.outro .actions{justify-content:center}
+.outro h2{font-size:clamp(28px,3.4vw,48px)}
+.meter{position:absolute;z-index:3;left:50%;bottom:22px;width:160px;height:4px;margin-left:-80px;border-radius:4px;background:#e6e6e6;overflow:hidden;opacity:0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--orange));transform-origin:0 50%;transform:scaleX(0)}
+
+.sound{position:fixed;z-index:15;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:9px;min-height:44px;padding:0 18px 0 14px;border-radius:99px;background:var(--ink);color:var(--white);font-size:13px;font-weight:500;box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.sound:hover{background:var(--orange)}
+.sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sound[data-state="on"] .no,.sound:not([data-state="on"]) .yes{display:none}
+
+/* client strip */
+.marquee{overflow:hidden;padding:36px 0 44px;position:relative;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.track ul{display:flex;list-style:none;gap:90px;padding-right:90px;align-items:center;color:#a9a9a9;font-size:23px;font-weight:600}
+.track li:nth-child(2){letter-spacing:.08em}
+.track li:nth-child(3){font-style:italic}
+.track li:nth-child(5){font-weight:400;letter-spacing:.22em}
+.track li:nth-child(6){font-family:Georgia,serif;font-style:italic}
+.sample-note{text-align:center;font-size:12px;color:var(--faint);margin-top:14px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* stats */
+.story{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding-block:60px 90px}
+.story-text{font-size:clamp(24px,2.35vw,32px);line-height:1.3;color:var(--faint);max-width:21em}
+.story-text strong{color:var(--ink);font-weight:400}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;max-width:560px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.stat{position:relative;padding:28px clamp(16px,2.4vw,32px);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat::before,.stat::after{content:"";position:absolute;width:8px;height:8px;background:#dcdcdc;right:-4.5px}
+.stat::before{top:-4.5px}.stat::after{bottom:-4.5px}
+.stat b{display:block;font-weight:500;font-size:clamp(38px,4vw,58px);line-height:1.1;color:var(--orange)}
+.stat b i{font-style:normal;color:var(--ink)}
+.stat span{font-size:14px;color:var(--faint)}
+.story>img{width:calc(100% + clamp(16px,5.5vw,80px));max-width:none;justify-self:start;mix-blend-mode:multiply}
+
+/* features */
+.features{padding-block:70px 100px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.6vw,38px)}
+.cards img{width:100%;border:1px solid var(--line);border-radius:18px}
+.cards h3{font-size:21px;margin:26px 0 8px}
+.cards p{color:var(--muted);font-size:15px;max-width:26em}
+
+/* load planning */
+.planning{background:var(--charcoal);color:var(--white);position:relative;overflow:hidden}
+.planning .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.planning-copy{padding-block:80px}
+.planning h2{max-width:11em}
+.planning-copy>p:not(.eyebrow){color:#cfcfcf;max-width:34em;margin-top:22px}
+.checks{list-style:none;margin-top:40px;display:grid;gap:18px;color:#e4e4e4}
+.checks li{display:flex;gap:16px;align-items:center}
+.checks li::before{content:"";width:12px;height:12px;background:var(--orange);flex:none}
+.planning img{width:100%;max-width:660px;justify-self:end;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent)}
+
+/* platform */
+.platform{padding-block:100px}
+.dash{width:100%;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:20px}
+.steps span{display:inline-grid;place-items:center;width:44px;height:38px;border-radius:10px;background:var(--orange);color:var(--white);font-size:14px;font-weight:600}
+.steps h3{font-size:19px;margin:24px 0 10px}
+.steps p{font-size:15px;color:var(--muted)}
+
+/* made for logistics */
+.made{background:var(--charcoal);color:var(--white);padding-block:90px}
+.made h2{margin-bottom:46px}
+.rail{display:grid;grid-template-columns:1.77fr 1fr 1fr;grid-template-rows:auto 1fr auto;column-gap:22px}
+.item{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start;min-width:0}
+.item .eyebrow{align-self:start}
+.item div p{color:#c9c9c9;font-size:15px;max-width:24em}
+.item:first-child div p{font-size:clamp(17px,1.7vw,23px);line-height:1.45}
+.item a{display:inline-block;margin-top:22px;font-size:14px;border-bottom:1px solid currentColor}
+.item a:hover{color:var(--orange)}
+.item img{width:100%;margin-top:34px;aspect-ratio:498/364;object-fit:cover}
+.item:first-child img{aspect-ratio:883/693}
+.arrows{display:flex;gap:18px;align-items:center;justify-content:flex-end;margin-top:30px}
+.arrow{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.arrow.next{background:var(--orange);color:var(--white)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;padding-block:100px;align-items:start}
+.faq h2 span{color:var(--orange);display:inline}
+.faq-side img{margin-top:50px;width:100%;max-width:520px;mix-blend-mode:multiply}
+.qa{display:grid;gap:14px}
+.qa h3{font-size:17px;letter-spacing:0}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:var(--panel);border-radius:16px;padding:24px 30px;font-weight:500}
+.qa button::after{content:"+";font-size:26px;font-weight:400;line-height:1}
+.qa button[aria-expanded="true"]::after{content:"−"}
+.answer{display:flex;justify-content:flex-end;align-items:flex-end;gap:12px;margin-top:16px}
+.answer p{background:var(--blush);border-radius:16px 16px 0 16px;padding:22px 28px;max-width:31em;font-size:15px}
+.answer i{flex:none;width:52px;height:52px;border-radius:12px;background:var(--orange);display:grid;place-items:center}
+.answer i img{width:28px;filter:brightness(0) invert(1)}
+
+/* testimonial */
+.voices{padding-block:60px 100px;overflow:hidden}
+.stage{display:grid;grid-template-columns:minmax(0,425fr) minmax(0,842fr);gap:18px;max-width:900px;margin-inline:auto;position:relative}
+.stage>img{width:100%;height:100%;object-fit:cover;min-height:0}
+.side{position:absolute;top:0;bottom:0;width:130px;right:calc(100% + 60px);overflow:hidden;opacity:.7}
+.side img{width:100%;height:100%;object-fit:cover}
+.side.r{right:auto;left:calc(100% + 60px);background:linear-gradient(90deg,#f4f4f4,#fff)}
+.quote{background:linear-gradient(74deg,transparent 30%,#111 30.2%,#111 52%,transparent 52.2%,transparent 70%,#131313 70.2%),var(--black);color:var(--white);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:450px}
+.quote small{color:#8d8d8d;font-size:13px}
+.quote blockquote{font-size:clamp(19px,2.2vw,27px);line-height:1.45}
+.quote footer b{display:block;font-weight:500;font-size:18px}
+.quote footer span{font-size:14px;color:#9a9a9a}
+.voices .arrows{justify-content:center}
+
+/* call to action */
+.rail-top{height:46px;background:url("assets/rail-top.jpg") center/auto 100% repeat-x}
+.cta{background:url("assets/corrugated.jpg") center top/660px auto repeat;color:var(--white);text-align:center;padding-block:110px}
+.cta h2{font-size:clamp(36px,5.2vw,70px);max-width:13em;margin-inline:auto}
+.cta p{max-width:36em;margin:24px auto 0;text-wrap:balance}
+.cta .actions{justify-content:center}
+.cta .btn-light{border:0}
+.cta .btn-dark:hover{background:var(--black)}
+.rail-bottom{height:40px;background:url("assets/rail-bottom.jpg") center/auto 100% repeat-x}
+
+/* footer */
+.foot{background:var(--black);color:#9b9b9b;overflow:hidden;font-size:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.foot-grid{display:grid;grid-template-columns:1.7fr 1.4fr 1fr .7fr;gap:36px;padding-block:80px 30px}
+.foot .logo{color:var(--white)}
+.foot-about p{margin-top:22px;max-width:30em}
+.foot h3{color:var(--white);font-size:15px;margin-bottom:20px;letter-spacing:0}
+.foot ul{list-style:none;display:grid;gap:15px}
+.foot a:hover{color:var(--white)}
+.word{font-weight:600;font-size:clamp(110px,34vw,500px);line-height:.78;letter-spacing:-.04em;text-align:center;padding-top:.12em;padding-bottom:.2em;background:linear-gradient(#222,#0b0b0b);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;white-space:nowrap}
+
+/* dialog */
+dialog{margin:auto;border:0;border-radius:20px;padding:32px;width:min(420px,calc(100% - 32px));color:var(--ink);background:var(--white)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{font-size:26px;margin-bottom:18px}
+dialog label{display:block;font-size:14px;margin-bottom:14px}
+dialog input{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid #d6d6d6;border-radius:10px}
+dialog .actions{margin-top:20px}
+#form-status{margin-top:16px;font-size:14px;color:var(--muted)}
+
+@media (max-width:960px){
+  .menu{display:block;margin-left:auto}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--white);flex-direction:column;gap:0;padding:6px 0 14px;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:12px max(16px,env(safe-area-inset-left,0px))}
+  .hero-top,.story,.planning .wrap,.faq{grid-template-columns:minmax(0,1fr)}
+  .story>img{width:100%;max-width:100%}
+  .cards{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}
+  .planning-copy{padding-bottom:0}
+  .planning img{justify-self:center;margin-bottom:30px}
+  .steps{grid-template-columns:1fr 1fr}
+  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px}
+  .item{flex:0 0 min(82%,420px);scroll-snap-align:start;display:flex;flex-direction:column}
+  .item div{flex:1}
+  .item:first-child div p{font-size:15px}
+  .item img,.item:first-child img{aspect-ratio:4/3}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-about{grid-column:1/-1}
+  .side{display:none}
+  .hero-top{gap:20px}
+}
+@media (max-width:620px){
+  .bar .btn{display:none}
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .stage>img{aspect-ratio:1;height:auto}
+  .quote{min-height:0}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .qa button{padding:18px 20px}
+  .meter{left:16px;margin-left:0;width:100px;bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+  .hero-copy{padding-top:32px}
+  .tag{margin-bottom:18px}
+  .lead{font-size:16px;line-height:1.65}
+  .hero-copy .actions{margin-top:20px}
+  .cta{padding-block:70px;background-size:440px auto}
+}
+@media (max-height:760px) and (min-width:961px){.hero-copy{padding-top:28px}.tag{margin-bottom:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="announce" id="top"><b>NEW</b><span>Vehicle Load planning is live!</span><a href="#load">Explore now →</a></div>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Pointa home"><img src="assets/mark.png" alt="">pointa</a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#platform">Platform</a><a href="#features">Features</a><a href="#solutions">Solutions</a><a href="#resources">Resources</a><a href="#contact">Contact Us</a>
+    </nav>
+    <button class="btn btn-dark" data-open="Get Started">Get Started</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="drive" id="drive">
+    <div class="pin" id="pin">
+  <svg class="slant" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M1140 90 1440 0v230l-90 30zM880 330l470-140-70 190-440 130zM320 760 1330 380l-60 190-960 400z"/></svg>
+      <div class="wrap hero-copy" id="copy">
+    <div class="hero-top">
+      <div>
+        <p class="tag">Fleet and Load Management</p>
+        <h1>Move Every Shipment<br>Forward <span>Without<br>Blind Spots</span></h1>
+      </div>
+      <div>
+        <p class="lead">Loading is messy. Manual tracking slows you down. Pointa brings cargo into one view.</p>
+        <div class="actions">
+          <button class="btn btn-dark" data-open="Get Started">Get Started</button>
+          <a class="btn btn-light" href="#features">See Features</a>
+        </div>
+      </div>
+    </div>
+      </div>
+      <canvas id="truck" width="2880" height="1125" role="img" aria-label="Black truck pulling a see-through orange container of boxes. It drives off to the left as you scroll."><img src="assets/frames/000.webp" alt=""></canvas>
+      <button class="sound" id="sound" type="button" data-state="locked" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="yes" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="no" d="m17 9.5 5 5m0-5-5 5"/></svg>
+        <span>Turn on engine sound</span>
+      </button>
+      <div class="outro" id="outro">
+        <h2>Pointa brings cargo into one view.</h2>
+        <div class="actions"><a class="btn btn-dark" href="#features">See Features</a></div>
+      </div>
+      <div class="meter" id="meter" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+  <div class="marquee" aria-label="Sample client names">
+    <div class="track">
+      <ul><li>Acme Freight</li><li>GLOBEX</li><li>Initech</li><li>Contoso ▣</li><li>FABRIKAM</li><li>Northwind</li></ul>
+      <ul aria-hidden="true"><li>Acme Freight</li><li>GLOBEX</li><li>Initech</li><li>Contoso ▣</li><li>FABRIKAM</li><li>Northwind</li></ul>
+    </div>
+  </div>
+  <p class="sample-note">Sample names. Replace with your clients' logos.</p>
+</section>
+
+<section class="wrap story">
+  <div>
+    <p class="story-text"><strong>Years of logistics experience,</strong> built around one goal: giving you full visibility over every shipment.</p>
+    <div class="stats">
+      <div class="stat"><b>68K<i>+</i></b><span>Shipments Delivered</span></div>
+      <div class="stat"><b>12<i>+</i></b><span>Country Covered</span></div>
+      <div class="stat"><b>98<i>%</i></b><span>Satisfaction Rate</span></div>
+      <div class="stat"><b>450<i>+</i></b><span>Branch Office</span></div>
+    </div>
+  </div>
+  <img src="assets/container.jpg" width="981" height="701" alt="Orange shipping container tilted in the air">
+</section>
+
+<section class="wrap features" id="features">
+  <div class="head"><p class="eyebrow">Core features</p><h2>Plan, load, and track in one flow.</h2><p>Smarter tools for modern logistics teams with vehicle specifications, intelligent load planning, and connected fleet tracking.</p></div>
+  <div class="cards">
+    <article><img src="assets/feature-1.jpg" width="604" height="504" alt="Vehicle picker with Orion Z5 selected"><h3>Choose the right vehicle.</h3><p>Compare vehicle sizes, capacity, and specs before assigning any shipment.</p></article>
+    <article><img src="assets/feature-2.jpg" width="604" height="504" alt="Side view of a trailer showing cargo sections and tyre pressures"><h3>See every cargo section.</h3><p>Check how each section is loaded, from used space to weight per section.</p></article>
+    <article><img src="assets/feature-3.jpg" width="604" height="504" alt="Axle load balance gauges"><h3>Balance every axle load.</h3><p>Monitor axle and wheel load so every vehicle leaves properly balanced.</p></article>
+  </div>
+</section>
+
+<section class="planning" id="load">
+  <div class="wrap">
+    <div class="planning-copy">
+      <p class="eyebrow">Load planning</p>
+      <h2>Intelligent Load Planning for Every Container</h2>
+      <p>Pointa combines vehicle data, cargo sections, and axle load insights so every load is planned with confidence.</p>
+      <ul class="checks"><li>Section-by-section load view</li><li>Axle and wheel load balance</li><li>Cargo dimensions and pallet list</li><li>One-prompt optimal load planning</li></ul>
+    </div>
+    <img src="assets/load-planning.jpg" width="1142" height="1185" alt="Glowing wireframe container on a crane hook. Section 1 is 72% loaded, section 2 is 94% loaded.">
+  </div>
+</section>
+
+<section class="dots" id="platform">
+  <div class="wrap platform">
+    <div class="head"><p class="eyebrow">The platform</p><h2>One dashboard for every vehicle and load.</h2><p>From fleet details to live GPS status, see every vehicle, cargo section, and shipment update in a single connected workspace.</p></div>
+    <img class="dash" src="assets/dashboard.jpg" width="1996" height="1176" alt="Pointa dashboard with vehicle list, Orion Z5 load view, live map and added loads">
+    <ol class="steps">
+      <li><span>01</span><h3>Manage your whole fleet.</h3><p>Keep vehicle details, dimensions, and specs organized in one list.</p></li>
+      <li><span>02</span><h3>Plan smarter cargo loads.</h3><p>Visualize cargo distribution, load capacity, and weight at a glance.</p></li>
+      <li><span>03</span><h3>Track shipment progress.</h3><p>Stay informed on shipment status and updates as they happen.</p></li>
+      <li><span>04</span><h3>Monitor vehicle location.</h3><p>Check GPS and LTE status, vehicle location, and online activity anytime.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="made" id="solutions">
+  <div class="wrap">
+    <h2>Made for Logistics</h2>
+    <div class="rail" id="rail">
+      <article class="item"><p class="eyebrow">Container shipping</p><div><p>Plan container loads with a clear view of every section. See capacity, weight, and axle balance before the truck leaves the yard.</p><a href="#load">Read more</a></div><img src="assets/photo-yard.jpg" width="883" height="693" alt="Stacked shipping containers in a port yard"></article>
+      <article class="item"><p class="eyebrow">Warehouse loading</p><div><p>Organize dock loading with vehicle specs and section data, so every bay moves in order.</p><a href="#platform">Read more</a></div><img src="assets/photo-dock.jpg" width="498" height="364" alt="Worker moving pallets at a loading dock"></article>
+      <article class="item"><p class="eyebrow">Pallet handling</p><div><p>Add pallets by size and quantity, then let Pointa suggest the best way to load them.</p><a href="#features">Read more</a></div><img src="assets/photo-pallet.jpg" width="497" height="364" alt="Pallet jack carrying boxes in a warehouse"></article>
+    </div>
+    <div class="arrows"><button class="arrow next" id="log-next" aria-label="Next solution">↑</button><button class="arrow" id="log-prev" aria-label="Previous solution">↓</button></div>
+  </div>
+</section>
+
+<section class="wrap faq" id="resources">
+  <div class="faq-side">
+    <h2>Questions?<br>We’ve Got <span>Answers</span></h2>
+    <img src="assets/blueprint.jpg" width="915" height="747" alt="Technical drawing of a shipping container">
+  </div>
+  <div class="qa" id="qa"></div>
+</section>
+
+<section class="wrap voices">
+  <div class="head"><p class="eyebrow">Testimonial</p><h2>Logistics teams,<br>in their words.</h2><p>Hear how operations, fleet, and planning teams use Pointa to bring more clarity to loading, tracking, and daily shipment work.</p></div>
+  <div class="stage">
+    <div class="side" aria-hidden="true"><img src="assets/side-right.jpg" alt=""></div>
+    <img src="assets/testimonial.jpg" width="545" height="575" alt="Smiling logistics officer in a warehouse">
+    <figure class="quote">
+      <small>Sample testimonial</small>
+      <blockquote>“Pointa changed how we plan every load. Seeing sections, axle weight, and vehicle status in one place makes our daily work clearer.”</blockquote>
+      <footer><b>Kashmir Khan</b><span>Chief Logistic Officer</span></footer>
+    </figure>
+    <div class="side r" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="rail-top"></div>
+  <div class="cta">
+    <div class="wrap">
+      <h2>Move Your Logistics Operations Forward Today</h2>
+      <p>Bring greater visibility, smarter load planning, and connected fleet tracking into your logistics workflow.</p>
+      <div class="actions"><button class="btn btn-dark" data-open="Let's Talk">Let's Talk</button><button class="btn btn-light" data-open="Get Started">Get Started</button></div>
+    </div>
+  </div>
+  <div class="rail-bottom"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-about"><a class="logo" href="#top"><img src="assets/mark.png" alt="">pointa</a><p>A logistics platform for fleet management, intelligent load planning, and shipment visibility, all in one connected place.</p></div>
+    <div><h3>Solutions</h3><ul>
+      <li><a href="#platform">Fleet and Vehicle Management</a></li><li><a href="#load">Load Planning</a></li><li><a href="#features">Axle and Wheel Load Analysis</a></li><li><a href="#features">Cargo Section Overview</a></li><li><a href="#platform">GPS and Vehicle Tracking</a></li><li><a href="#platform">Shipment Visibility</a></li><li><a href="#solutions">Pallet and Cargo Management</a></li><li><a href="#platform">Orders, Documents, and Schedule</a></li></ul></div>
+    <div><h3>Resources</h3><ul><li>Blog</li><li><a href="#resources">Help Center</a></li><li>Documentation</li><li>Privacy Policy</li><li>Terms of Service</li></ul></div>
+    <div><h3>Company</h3><ul><li>About Us</li><li>Careers</li><li><a href="#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="word" aria-hidden="true">pointa</div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form id="lead">
+    <h3 id="dlg-title">Get Started</h3>
+    <label for="f-name">Name<input id="f-name" name="name" required autocomplete="name"></label>
+    <label for="f-mail">Work email<input id="f-mail" name="email" type="email" required autocomplete="email"></label>
+    <div class="actions"><button class="btn btn-dark" type="submit">Send</button><button class="btn btn-light" type="button" id="dlg-close">Close</button></div>
+    <p id="form-status" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+
+  var menu=$('.menu'),nav=$('#nav');
+  function setMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+  menu.addEventListener('click',function(){setMenu(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
+
+  var faqs=[
+    ['What Can I Manage Inside the Dashboard?','Pointa brings vehicle lists, cargo sections, axle load, GPS status, and added loads into one dashboard, so nothing gets lost between tools.'],
+    ['Can I Add My Own Vehicles to the List?','Yes. Add each vehicle with its dimensions, capacity, and specs, then pick it when you plan a load.'],
+    ['How Does Pointa Help Me Balance Loads?','Pointa shows axle and wheel load by section, so you can move weight before the truck leaves the yard.'],
+    ['Can I Track My Fleet?','Yes. Each vehicle shows its GPS and LTE status, location, and online activity in the dashboard.'],
+    ['What Loads Can I Plan For?','Plan pallets and containers by size and quantity, such as wide Euro pallets and ISO containers.'],
+    ['How Do I Get Started With Pointa?','Select Get Started and share your name and work email. Then add your vehicles and plan your first load.']
+  ];
+  var qa=$('#qa');
+  faqs.forEach(function(f,i){
+    var d=document.createElement('div');
+    d.innerHTML='<h3><button id="q'+i+'" aria-expanded="'+(i===0)+'" aria-controls="a'+i+'">'+f[0]+'</button></h3><div class="answer" id="a'+i+'"'+(i?' hidden':'')+'><p>'+f[1]+'</p><i><img src="assets/mark.png" alt=""></i></div>';
+    qa.appendChild(d);
+  });
+  qa.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var open=b.getAttribute('aria-expanded')!=='true';
+    qa.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-expanded','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true});
+    b.setAttribute('aria-expanded',open);document.getElementById(b.getAttribute('aria-controls')).hidden=!open;
+  });
+
+  var rail=$('#rail');
+  function move(dir){
+    if(rail.scrollWidth>rail.clientWidth+4){rail.scrollBy({left:dir*rail.firstElementChild.offsetWidth,behavior:'smooth'});return}
+    if(dir>0)rail.appendChild(rail.firstElementChild);else rail.insertBefore(rail.lastElementChild,rail.firstElementChild);
+  }
+  $('#log-next').addEventListener('click',function(){move(1)});
+  $('#log-prev').addEventListener('click',function(){move(-1)});
+
+  var dlg=$('#dlg'),form=$('#lead'),status=$('#form-status');
+  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){
+    $('#dlg-title').textContent=b.getAttribute('data-open');status.textContent='';dlg.showModal();
+  })});
+  $('#dlg-close').addEventListener('click',function(){dlg.close()});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    status.textContent='This form is not connected to a server yet, so nothing was sent.';
+  });
+})();
+</script>
+
+<script>
+/* Truck video follows the scroll position. Frames live in assets/frames/. */
+(function(){
+  var COUNT=120;                         /* number of exported frames */
+  var drive=document.getElementById('drive'),pin=document.getElementById('pin'),copy=document.getElementById('copy'),
+      cv=document.getElementById('truck'),ctx=cv.getContext('2d');ctx.imageSmoothingQuality='high',outro=document.getElementById('outro'),meter=document.getElementById('meter'),
+      head=document.querySelector('.site-head');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var frames=[],ready=[],drawn=-1,target=0,cur=0,raf=0,L=null,lastW=0,lastH=0;
+
+  function load(i){
+    if(frames[i])return;
+    var im=new Image();frames[i]=im;
+    im.onload=function(){ready[i]=true;drawn=-1;kick()};
+    im.src='assets/frames/'+('00'+i).slice(-3)+'.webp';
+  }
+  function loadAll(){[8,4,2,1].forEach(function(step){for(var i=0;i<COUNT;i+=step)load(i)});load(COUNT-1)}
+  function draw(i){
+    for(var d=0;d<COUNT;d++){
+      var k=ready[i-d]?i-d:(ready[i+d]?i+d:-1);
+      if(k<0)continue;
+      if(k!==drawn){ctx.clearRect(0,0,2880,1125);ctx.drawImage(frames[k],0,0,2880,1125);drawn=k}
+      return;
+    }
+  }
+
+  function clamp(v){return v<0?0:v>1?1:v}
+  function ease(v){v=clamp(v);return v*v*(3-2*v)}
+  function mix(a,b,q){return a+(b-a)*q}
+
+  function layout(){
+    var vw=document.documentElement.clientWidth,vh=window.innerHeight,small=vw<=960;
+    lastW=vw;lastH=vh;
+    var live=!reduce.matches&&vh>=520;
+    drive.classList.toggle('live',live);
+    var stick=head.offsetHeight,pinH=vh-stick,announce=drive.getBoundingClientRect().top+window.scrollY-stick;
+    var copyH=copy.offsetHeight,gap=small?24:6;
+    /* start size: fits under the headline, as in the design */
+    var avail=pinH-announce-copyH-gap-12;
+    var wA=Math.min(vw,1440,Math.max(avail*2.56,Math.min(vw,640)));
+    if(!live)wA=Math.min(vw,1440);
+    /* full size: edge to edge, so the truck leaves at the screen edge */
+    var wB=small?vw*1.3:Math.min(vw,pinH*.92*2.56);
+    var hB=wB*.390625;
+    var yB=small?(pinH-hB)*.42:(pinH-hB)*.5;
+    /* very wide, short screens: soften the left edge where the truck leaves */
+    cv.style.webkitMaskImage=cv.style.maskImage=wB<vw-2?'linear-gradient(90deg,transparent,#000 5%)':'none';
+    L={live:live,small:small,vw:vw,pinH:pinH,wA:wA,xA:(vw-wA)/2,yA:copyH+gap,wB:wB,hB:hB,xB:(vw-wB)/2,yB:yB};
+    cv.style.width=wB+'px';cv.style.height=hB+'px';
+    var travel=Math.max(1600,vh*2.6);
+    if(live){pin.style.height=pinH+'px';drive.style.height=(pinH+travel)+'px';L.end=announce+travel}
+    else{pin.style.height=(L.yA+wA*.390625+16)+'px';drive.style.height='auto';L.end=1}
+    onScroll();cur=target;kick();
+  }
+
+  function render(p){
+    var z=L.live?ease(p/.2):0;
+    var v=clamp((p-.01)/.95);
+    var w=mix(L.wA,L.wB,z),h=w*.390625,x=mix(L.xA,L.xB,z),y=mix(L.yA,L.yB,z);
+    cv.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+(w/L.wB)+')';
+    draw(Math.round(v*(COUNT-1)));
+
+    var fade=L.live?1-ease(p/.13):1;
+    copy.style.opacity=fade;
+    copy.style.transform='translate3d(0,'+(-(1-fade)*90)+'px,0)';
+    copy.style.visibility=fade<.01?'hidden':'visible';
+
+    var end=L.live?ease((p-.87)/.11):0;
+    outro.style.opacity=end;
+    outro.style.visibility=end<.01?'hidden':'visible';
+    outro.style.translate='0 '+((1-end)*30)+'px';
+
+    meter.style.opacity=L.live&&p>.04&&p<.98?1:0;
+    meter.firstElementChild.style.transform='scaleX('+v+')';
+  }
+
+  function tick(){
+    raf=0;
+    var before=cur;
+    cur+=(target-cur)*.16;
+    if(Math.abs(target-cur)<.0004)cur=target;
+    if(L.live&&cur!==before&&window.engineMove)window.engineMove(Math.abs(cur-before));
+    render(cur);
+    if(cur!==target)kick();
+  }
+  function kick(){if(!raf&&L)raf=requestAnimationFrame(tick)}
+  function onScroll(){
+    if(!L)return;
+    target=L.live?clamp(window.scrollY/L.end):0;
+    if(target>0)loadAll();
+    kick();
+  }
+
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',function(){
+    /* ignore the small height changes from a phone's collapsing address bar */
+    if(document.documentElement.clientWidth===lastW&&Math.abs(window.innerHeight-lastH)<120)return;
+    layout();
+  });
+  if(reduce.addEventListener)reduce.addEventListener('change',layout);
+  load(0);layout();
+  if(!reduce.matches){if(document.readyState==='complete')loadAll();else window.addEventListener('load',loadAll)}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+})();
+</script>
+
+<script src="assets/engine.js"></script>
+<script>
+/* Engine sound: plays only while the truck is moving. Browsers allow audio only after a click, tap or key press. */
+(function(){
+  var btn=document.getElementById('sound'),label=btn.querySelector('span'),drive=document.getElementById('drive');
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var VOLUME=.8;                          /* 0 to 1 */
+  var ac=null,gain=null,src=null,stopTimer=0,wanted=true;
+  if(!AC||!window.POINTA_ENGINE){btn.hidden=true;return}
+  try{wanted=localStorage.getItem('pointa-sound')!=='off'}catch(e){}
+
+  function show(){
+    var state=!wanted?'off':(ac&&ac.state==='running'?'on':'locked');
+    btn.dataset.state=state;btn.setAttribute('aria-pressed',state==='on');
+    label.textContent=state==='on'?'Engine sound on':state==='off'?'Engine sound off':'Turn on engine sound';
+  }
+  function unlock(){
+    if(!ac){
+      ac=new AC();gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination);
+      ac.onstatechange=show;
+      var bin=atob(window.POINTA_ENGINE),buf=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+      ac.decodeAudioData(buf.buffer,function(audio){
+        src=ac.createBufferSource();src.buffer=audio;src.loop=true;src.connect(gain);src.start();show();
+      });
+    }
+    if(ac.state!=='running')ac.resume().then(show,function(){});
+    show();
+  }
+  function ramp(node,value,time){node.setTargetAtTime(value,ac.currentTime,time)}
+  function stop(){if(ac){ramp(gain.gain,0,.12);btn.dataset.moving='no'}}
+  window.engineMove=function(step){
+    if(!wanted||!ac||ac.state!=='running'||!src)return;
+    ramp(gain.gain,VOLUME,.07);
+    ramp(src.playbackRate,.88+Math.min(step*14,.35),.18);   /* faster scroll, higher revs */
+    btn.dataset.moving='yes';
+    clearTimeout(stopTimer);stopTimer=setTimeout(stop,220);
+  };
+
+  btn.addEventListener('click',function(){
+    var turningOn=!wanted||!ac||ac.state!=='running';
+    wanted=turningOn;
+    try{localStorage.setItem('pointa-sound',wanted?'on':'off')}catch(e){}
+    if(!wanted){stop();show();return}
+    unlock();
+    /* short rev so the visitor hears that it worked */
+    var tries=0;(function rev(){if(src&&ac.state==='running'){window.engineMove(.012);clearTimeout(stopTimer);stopTimer=setTimeout(stop,1100)}else if(tries++<30)setTimeout(rev,50)})();
+  });
+  /* a click, tap or key anywhere else also unlocks the sound */
+  ['pointerup','keydown'].forEach(function(type){
+    window.addEventListener(type,function(e){if(wanted&&!btn.contains(e.target))unlock()},{passive:true});
+  });
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop()});
+
+  function place(){btn.hidden=reduce.matches||!drive.classList.contains('live')||drive.getBoundingClientRect().bottom<window.innerHeight*.6}
+  window.addEventListener('scroll',place,{passive:true});
+  window.addEventListener('resize',place);
+  place();show();
+})();
+</script>
+
+</body>
+</html>
